@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Calculator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f6;
+  padding: 20px;
+}
+main {
+  max-width: 450px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 18px;
+  font-size: 18px;
+}
+button {
+  background: #245a96;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#result {
+  font-size: 24px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Exam Score Calculator</h1>
+
+<label for="score">Candidate's score</label>
+<input type="number" id="score" value="72">
+
+<label for="total">Maximum possible score</label>
+<input type="number" id="total" value="100">
+
+<label for="cut">Cut score (%)</label>
+<input type="number" id="cut" value="65">
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+function calculate() {
+  let score = document.getElementById("score").valueAsNumber;
+  let total = document.getElementById("total").valueAsNumber;
+  let cut = document.getElementById("cut").valueAsNumber;
+  let result = document.getElementById("result");
+
+  if (!Number.isFinite(score) ||
+      !Number.isFinite(total) ||
+      !Number.isFinite(cut) ||
+      total <= 0 || score < 0 ||
+      score > total || cut < 0 || cut > 100) {
+    result.style.color = "red";
+    result.textContent = "Please enter valid scores.";
+    return;
+  }
+
+  let percentage = score / total * 100;
+  let passed = percentage >= cut;
+
+  result.style.color = passed ? "green" : "red";
+  result.textContent =
+    percentage.toFixed(2) + "% - " +
+    (passed ? "PASS" : "FAIL");
+}
+</script>
+</main>
+</body>
+</html>
